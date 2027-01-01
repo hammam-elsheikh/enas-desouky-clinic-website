@@ -1,14 +1,30 @@
-/* Design tokens: colours, radius, shadow. Dark scheme overrides. */
+/* Design tokens: colours, radius, shadow.
+   Dark values apply when the system scheme is dark (unless the visitor
+   chose light) or when the visitor toggled dark via js/theme.js. */
 :root{
   --bg:#fdf6f7; --surface:#ffffff; --surface2:#fbeef1; --ink:#3d1220; --muted:#7a5561;
   --rose:#c2185b; --rose-dark:#8e0e42; --rose-soft:#f8d7e3; --gold:#b8862f;
   --wa:#1faa55; --wa-dark:#128c4a; --line:#f0d5dd; --shadow:0 18px 45px rgba(142,14,66,.13);
   --radius:20px;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#1d0d14; --surface:#2a1420; --surface2:#341a29; --ink:#fbeef3; --muted:#d3a9ba;
+  --rose:#f06292; --rose-dark:#f48fb1; --rose-soft:#4a2236; --gold:#e0b15c; --line:#4a2a3a;
+  --shadow:0 18px 45px rgba(0,0,0,.45);
+  color-scheme:dark;
 }
 @media (prefers-color-scheme: dark){
-  :root{ --bg:#1d0d14; --surface:#2a1420; --surface2:#341a29; --ink:#fbeef3; --muted:#d3a9ba;
+  :root:not([data-theme="light"]){
+    --bg:#1d0d14; --surface:#2a1420; --surface2:#341a29; --ink:#fbeef3; --muted:#d3a9ba;
     --rose:#f06292; --rose-dark:#f48fb1; --rose-soft:#4a2236; --gold:#e0b15c; --line:#4a2a3a;
-    --shadow:0 18px 45px rgba(0,0,0,.45); }
+    --shadow:0 18px 45px rgba(0,0,0,.45);
+    color-scheme:dark;
+  }
 }
-@media (prefers-color-scheme:dark){.err{color:#ef9a9a}}
-@media (prefers-color-scheme:dark){footer{background:#14060d}}
+:root[data-theme="dark"] .err{color:#ef9a9a}
+:root[data-theme="dark"] footer{background:#14060d}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .err{color:#ef9a9a}
+  :root:not([data-theme="light"]) footer{background:#14060d}
+}
