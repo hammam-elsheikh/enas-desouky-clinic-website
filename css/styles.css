@@ -195,3 +195,14 @@ footer p{color:#d8a9bc;font-size:14.5px;margin:8px 0 0;max-width:420px}
   display:grid;place-items:center;box-shadow:0 12px 30px rgba(18,140,74,.45);transition:transform .15s}
 .wa-float:hover{transform:scale(1.07)}
 .wa-float svg{width:32px;height:32px;fill:#fff}
+
+/* services pager: arrows + dots */
+.svc-pager{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:26px}
+.pager-arrow{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);
+  color:var(--rose);font-size:26px;line-height:1;cursor:pointer;transition:background .2s}
+.pager-arrow:hover:not(:disabled){background:var(--surface2)}
+.pager-arrow:disabled{opacity:.35;cursor:default}
+.pager-dot{width:12px;height:12px;border-radius:50%;border:none;background:var(--rose-soft);cursor:pointer;padding:0;
+  transition:background .2s,transform .2s}
+.pager-dot.active{background:var(--rose);transform:scale(1.25)}
+.pager-arrow:focus-visible,.pager-dot:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
